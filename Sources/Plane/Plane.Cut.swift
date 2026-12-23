@@ -21,7 +21,7 @@ extension Plane {
                 }
             }
             let origin = vertices[0].coordinates
-            let turn = Plane.turn(of: vertices.map { $0.coordinates - origin })
+            let turn = Plane.turn(of: vertices) { $0.coordinates - origin }
             let direction = plane.normal.vector.cross(turn)
             let places = vertices.map { ($0.coordinates - origin).dot(direction) }
             line = vertices.indices.filter { sides[$0] == .on }.sorted { (places[$0], $0) < (places[$1], $1) }
@@ -32,12 +32,16 @@ extension Plane {
 }
 
 extension Plane {
-    static func turn(of corners: [Vector<3, Scalar>]) -> Vector<3, Scalar> {
-        guard var last = corners.last else { return .zero }
+    static func turn(
+        of corners: [Point<3, Scalar>],
+        from place: (Point<3, Scalar>) -> Vector<3, Scalar>
+    ) -> Vector<3, Scalar> {
+        guard var last = corners.last.map(place) else { return .zero }
         var turn = Vector<3, Scalar>.zero
         for corner in corners {
-            turn += last.cross(corner)
-            last = corner
+            let next = place(corner)
+            turn += last.cross(next)
+            last = next
         }
         return turn
     }

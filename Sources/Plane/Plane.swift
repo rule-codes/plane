@@ -39,7 +39,11 @@ extension Plane {
     }
 
     public init(_ first: Point<3, Scalar>, _ second: Point<3, Scalar>, _ third: Point<3, Scalar>) throws(Error) {
-        let size = try Size([first, second, third])
+        var size = Size()
+        try size.include(first)
+        try size.include(second)
+        try size.include(third)
+        guard size.largest > .zero else { throw .collinear }
         let origin = size.reduced(first)
         let (along, across) = (size.reduced(second) - origin, size.reduced(third) - origin)
         let turn = along.cross(across)
@@ -49,16 +53,23 @@ extension Plane {
     }
 
     public init(fitting points: [Point<3, Scalar>]) throws(Error) {
-        let size = try Size(points)
+        var bounds = Size()
+        for point in points { try bounds.include(point) }
+        let size = bounds
+        guard size.largest > .zero else { throw .collinear }
         let count = Scalar(points.count)
-        let places = points.map(size.reduced)
-        let rough = places.reduce(.zero, +).map { $0 / count }
-        let middle = places.reduce(.zero) { $0 + ($1 - rough) }.map { $0 / count } + rough
-        let spokes = places.map { $0 - middle }
-        let spread = spokes.reduce(Matrix<3, 3, Scalar>.zero) { $0.triangular(adding: $1) }.singular
+        var sum = Vector<3, Scalar>.zero
+        for point in points { sum += size.reduced(point) }
+        let rough = sum.map { $0 / count }
+        var rest = Vector<3, Scalar>.zero
+        for point in points { rest += size.reduced(point) - rough }
+        let middle = rest.map { $0 / count } + rough
+        var triangle = Matrix<3, 3, Scalar>.zero
+        for point in points { triangle = triangle.triangular(adding: size.reduced(point) - middle) }
+        let spread = triangle.singular
         guard !Size.isRounding(spread.values[1] / count.squareRoot()) else { throw .collinear }
         let normal = Vector(spread.directions.rows[2])
-        let isReversed = Self.turn(of: spokes).dot(normal) < .zero
+        let isReversed = Self.turn(of: points) { size.reduced($0) - middle }.dot(normal) < .zero
         try self.init(point: size.restored(middle), normal: isReversed ? .zero - normal : normal)
     }
 
