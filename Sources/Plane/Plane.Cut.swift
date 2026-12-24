@@ -1,14 +1,16 @@
-import Point
-import Polygon
-import Vector
+public import Point
+public import Polygon
+public import Vector
 
 extension Plane {
+    @usableFromInline
     struct Cut {
-        private(set) var vertices: [Point<3, Scalar>] = []
-        private(set) var sides: [Side] = []
-        private(set) var line: [Int] = []
-        private(set) var ranks: [Int] = []
+        @usableFromInline var vertices: [Point<3, Scalar>] = []
+        @usableFromInline var sides: [Side] = []
+        @usableFromInline var line: [Int] = []
+        @usableFromInline var ranks: [Int] = []
 
+        @inlinable
         init(_ corners: [Point<3, Scalar>], sides cornerSides: [Side], by plane: Plane) {
             for (index, corner) in corners.enumerated() {
                 let next = (index + 1) % corners.count
@@ -32,6 +34,7 @@ extension Plane {
 }
 
 extension Plane {
+    @inlinable
     static func turn(
         of corners: [Point<3, Scalar>],
         from place: (Point<3, Scalar>) -> Vector<3, Scalar>
@@ -48,12 +51,14 @@ extension Plane {
 }
 
 extension Plane.Cut {
-    private mutating func cross(from front: Point<3, Scalar>, to behind: Point<3, Scalar>, by plane: Plane) {
+    @inlinable
+    mutating func cross(from front: Point<3, Scalar>, to behind: Point<3, Scalar>, by plane: Plane) {
         let (above, below) = (plane.height(of: front), plane.height(of: behind))
         vertices.append(front.interpolated(to: behind, at: above / (above - below)))
         sides.append(.on)
     }
 
+    @inlinable
     func parts(_ side: Plane.Side) -> [Polygon<Point<3, Scalar>>] {
         let chains = chains(on: side)
         let isForward = side == .front
@@ -78,7 +83,8 @@ extension Plane.Cut {
         return parts
     }
 
-    private func chains(on side: Plane.Side) -> [Chain] {
+    @inlinable
+    func chains(on side: Plane.Side) -> [Chain] {
         vertices.indices.compactMap { start in
             var vertex = (start + 1) % vertices.count
             guard sides[start] != side, sides[vertex] == side else { return nil }
@@ -91,12 +97,14 @@ extension Plane.Cut {
         }
     }
 
-    private func between(_ end: Int, _ start: Int) -> [Int] {
+    @inlinable
+    func between(_ end: Int, _ start: Int) -> [Int] {
         let (from, to) = (ranks[end], ranks[start])
         return from < to ? Array(line[(from + 1)..<to]) : from > to ? line[(to + 1)..<from].reversed() : []
     }
 
-    private func polygon(_ corners: [Int]) -> Polygon<Point<3, Scalar>>? {
+    @inlinable
+    func polygon(_ corners: [Int]) -> Polygon<Point<3, Scalar>>? {
         var points: [Point<3, Scalar>] = []
         for corner in corners where points.last != vertices[corner] { points.append(vertices[corner]) }
         while points.count > 1, points.first == points.last { points.removeLast() }

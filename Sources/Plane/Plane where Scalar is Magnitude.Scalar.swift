@@ -7,6 +7,7 @@ public import Segment
 public import Vector
 
 extension Plane where Scalar: Magnitude.Scalar {
+    @inlinable
     public func meeting(
         _ line: Line<Point<3, Scalar>, Vector<3, Scalar>>,
         within tolerance: Magnitude<Scalar>
@@ -18,6 +19,7 @@ extension Plane where Scalar: Magnitude.Scalar {
         return .point(Point(coordinates: line.point.coordinates + along.unit.scaled(by: reach)))
     }
 
+    @inlinable
     public func meeting(
         _ ray: Ray<Point<3, Scalar>, Vector<3, Scalar>>,
         within tolerance: Magnitude<Scalar>
@@ -30,6 +32,7 @@ extension Plane where Scalar: Magnitude.Scalar {
         return .point(Point(coordinates: ray.origin.coordinates + along.unit.scaled(by: reach)))
     }
 
+    @inlinable
     public func meeting(_ segment: Segment<Point<3, Scalar>>, within tolerance: Magnitude<Scalar>) -> Meeting {
         switch (side(of: segment.start, within: tolerance), side(of: segment.end, within: tolerance)) {
         case (.on, .on):
@@ -51,6 +54,7 @@ extension Plane where Scalar: Magnitude.Scalar {
         }
     }
 
+    @inlinable
     public func junction(with other: Self, within tolerance: Magnitude<Scalar>) -> Junction {
         let turn = normal.vector.cross(other.normal.vector)
         let cosine = normal.dot(other.normal)
@@ -67,7 +71,8 @@ extension Plane where Scalar: Magnitude.Scalar {
         }
     }
 
-    private func crossing(of direction: Vector<3, Scalar>) -> (unit: Vector<3, Scalar>, slope: Scalar)? {
+    @inlinable
+    func crossing(of direction: Vector<3, Scalar>) -> (unit: Vector<3, Scalar>, slope: Scalar)? {
         var largest: Scalar = .zero
         for index in 0..<3 {
             largest = Swift.max(largest, direction.components[index].magnitude)
@@ -82,6 +87,7 @@ extension Plane where Scalar: Magnitude.Scalar {
 }
 
 extension Plane where Scalar: Magnitude.Scalar & BinaryFloatingPoint & Sendable {
+    @inlinable
     public func position(of box: Bounding.Box<Scalar>, within tolerance: Magnitude<Scalar>) -> Position {
         let height = normal.vector.dot(box.centre) - offset
         var reach: Scalar = .zero

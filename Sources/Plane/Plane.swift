@@ -1,4 +1,4 @@
-import Matrix
+public import Matrix
 public import Point
 public import Vector
 
@@ -12,15 +12,27 @@ public import Vector
         self.init(validated: normal, offset: offset)
     }
 
-    @usableFromInline
+    @inlinable
     init(validated normal: Vector<3, Scalar>.Unit, offset: Scalar) {
         self.normal = normal
         self.offset = offset
     }
 }
 
-extension Plane: Equatable {}
-extension Plane: Hashable {}
+extension Plane: Equatable {
+    @inlinable
+    @inline(__always)
+    public static func == (lhs: Self, rhs: Self) -> Bool { lhs.normal == rhs.normal && lhs.offset == rhs.offset }
+}
+
+extension Plane: Hashable {
+    @inlinable
+    public func hash(into hasher: inout Hasher) {
+        hasher.combine(normal)
+        hasher.combine(offset)
+    }
+}
+
 extension Plane: Sendable where Scalar: Sendable {}
 
 extension Plane {
@@ -38,6 +50,7 @@ extension Plane {
         try self.init(normal: unit, offset: unit.vector.dot(point.coordinates))
     }
 
+    @inlinable
     public init(_ first: Point<3, Scalar>, _ second: Point<3, Scalar>, _ third: Point<3, Scalar>) throws(Error) {
         var size = Size()
         try size.include(first)
@@ -52,6 +65,7 @@ extension Plane {
         try self.init(point: first, normal: turn)
     }
 
+    @inlinable
     public init(fitting points: [Point<3, Scalar>]) throws(Error) {
         var bounds = Size()
         for point in points { try bounds.include(point) }
@@ -88,11 +102,8 @@ extension Plane {
 }
 
 #if !hasFeature(Embedded)
-    extension Plane {
-        private enum CodingKeys: String, CodingKey { case normal, offset }
-    }
-
     extension Plane: Encodable where Scalar: Encodable {
+        @inlinable
         public func encode(to encoder: any Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(normal.vector, forKey: .normal)
@@ -101,6 +112,7 @@ extension Plane {
     }
 
     extension Plane: Decodable where Scalar: Decodable {
+        @inlinable
         public init(from decoder: any Decoder) throws {
             let values = try decoder.container(keyedBy: CodingKeys.self)
             let vector = try values.decode(Vector<3, Scalar>.self, forKey: .normal)

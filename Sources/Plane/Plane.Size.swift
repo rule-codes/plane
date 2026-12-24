@@ -1,13 +1,18 @@
-import Point
-import Vector
+public import Point
+public import Vector
 
 extension Plane {
+    @usableFromInline
     struct Size {
-        private(set) var largest: Scalar = .zero
+        @usableFromInline var largest: Scalar = .zero
+
+        @inlinable
+        init() {}
     }
 }
 
 extension Plane.Size {
+    @inlinable
     mutating func include(_ point: Point<3, Scalar>) throws(Plane.Error) {
         for index in (0..<3) {
             let coordinate = point.coordinates.components[index]
@@ -16,13 +21,16 @@ extension Plane.Size {
         }
     }
 
+    @inlinable
     func reduced(_ point: Point<3, Scalar>) -> Vector<3, Scalar> {
         point.coordinates.map { Scalar(sign: .plus, exponent: -largest.exponent, significand: $0) }
     }
 
+    @inlinable
     func restored(_ vector: Vector<3, Scalar>) -> Point<3, Scalar> {
         Point(coordinates: vector.map { Scalar(sign: .plus, exponent: largest.exponent, significand: $0) })
     }
 
+    @inlinable
     static func isRounding(_ spread: Scalar) -> Bool { !(spread > 16 * .ulpOfOne) }
 }

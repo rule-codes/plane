@@ -7,11 +7,32 @@ extension Plane {
         public let front: [Polygon<Point<3, Scalar>>]
         public let behind: [Polygon<Point<3, Scalar>>]
         public let on: [Polygon<Point<3, Scalar>>]
+
+        @inlinable
+        init(front: [Polygon<Point<3, Scalar>>], behind: [Polygon<Point<3, Scalar>>], on: [Polygon<Point<3, Scalar>>]) {
+            self.front = front
+            self.behind = behind
+            self.on = on
+        }
     }
 }
 
-extension Plane.Split: Equatable {}
-extension Plane.Split: Hashable {}
+extension Plane.Split: Equatable {
+    @inlinable
+    public static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.front == rhs.front && lhs.behind == rhs.behind && lhs.on == rhs.on
+    }
+}
+
+extension Plane.Split: Hashable {
+    @inlinable
+    public func hash(into hasher: inout Hasher) {
+        hasher.combine(front)
+        hasher.combine(behind)
+        hasher.combine(on)
+    }
+}
+
 extension Plane.Split: Sendable where Scalar: Sendable {}
 
 extension Plane where Scalar: Magnitude.Scalar {
@@ -21,6 +42,7 @@ extension Plane where Scalar: Magnitude.Scalar {
         return height > tolerance.value ? .front : height < -tolerance.value ? .behind : .on
     }
 
+    @inlinable
     public func split(_ polygon: Polygon<Point<3, Scalar>>, within tolerance: Magnitude<Scalar>) -> Split {
         let sides = polygon.vertices.map { side(of: $0, within: tolerance) }
         guard sides.contains(.front) else {
