@@ -158,6 +158,20 @@ extension `Plane where Scalar is Magnitude.Scalar Tests` {
         #expect(plane.position(of: box, within: 1e-9) == expected)
     }
 
+    @Test func `Planes and what they give can be told apart in a set`() throws {
+        let ground = try Self.ground()
+        let raised = try Plane<Double>(normal: .z, offset: 1)
+        let wall = try Plane<Double>(normal: .x, offset: 0)
+        #expect(Set([ground, ground, raised]).count == 2)
+        let line = ground.junction(with: wall, within: 1e-9)
+        #expect(Set([line, line, .parallel, .coinciding, .parallel]).count == 3)
+        let point = Plane<Double>.Meeting.point(Place(x: 1, y: 0, z: 0))
+        #expect(Set([point, point, .contained, .parallel, .beyond, .beyond]).count == 4)
+        let above = Polygon(Place(x: 0, y: 0, z: 1), Place(x: 1, y: 0, z: 1), Place(x: 0, y: 1, z: 1))
+        let split = ground.split(above, within: 0)
+        #expect(Set([split, ground.split(above, within: 0), raised.split(above, within: 0)]).count == 2)
+    }
+
     @Test func `A touching box is on the side of its rest and a flat one is on`() throws {
         let ground = try Self.ground()
         let touching = Bounding.Box(lower: Arrow(x: 0, y: 0, z: 0), upper: Arrow(x: 1, y: 1, z: 1))
