@@ -1,5 +1,5 @@
 extension Plane {
-    @frozen public enum Error: Swift::Error, Hashable, Sendable {
+    @frozen public enum Error: Swift::Error, Hashable {
         case collinear
         case nonfinite
         case zeroNormal
