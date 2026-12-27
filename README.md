@@ -11,6 +11,14 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.package(url: "https://github.com/rule-codes/plane", branch: "main")`
 - `.product(name: "Plane", package: "plane")`
 
+Module `Either` here has the same name as the one of pointfreeco/swift-prelude; to use both, write:
+
+`.product(name: "Either", package: "swift-prelude", moduleAliases: ["Either": "PointFreeEither"])`
+
+Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; to use both, write:
+
+`.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
+
 ## Products
 
 - `Plane` (library)
@@ -29,5 +37,8 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 - `Plane` (struct)
 - `Plane.Error` (enum)
+- `Plane.Junction` (enum)
+- `Plane.Meeting` (enum)
+- `Plane.Position` (enum)
 - `Plane.Side` (enum)
 - `Plane.Split` (struct)
