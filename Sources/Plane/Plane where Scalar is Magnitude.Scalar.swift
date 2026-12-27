@@ -61,10 +61,10 @@ extension Plane where Scalar: Magnitude.Scalar {
         let square = turn.dot(turn)
         let apart = (offset - (cosine < .zero ? -other.offset : other.offset)).magnitude
         let parallel: Junction = apart > tolerance.value ? .parallel : .coinciding
-        guard square.squareRoot() > 16 * .ulpOfOne else { return parallel }
-        let first = normal.vector.scaled(by: (offset - other.offset * cosine) / square)
-        let second = other.normal.vector.scaled(by: (other.offset - offset * cosine) / square)
         do throws(Line<Point<3, Scalar>, Vector<3, Scalar>>.Error) {
+            guard !Size.isRounding(square.squareRoot()) else { throw .zeroDirection }
+            let first = normal.vector.scaled(by: (offset - other.offset * cosine) / square)
+            let second = other.normal.vector.scaled(by: (other.offset - offset * cosine) / square)
             return .line(try Line(point: Point(coordinates: first + second), direction: turn))
         } catch {
             return parallel
@@ -81,7 +81,7 @@ extension Plane where Scalar: Magnitude.Scalar {
         let length = reduced.length
         let unit = reduced.map { $0 / length }
         let slope = normal.vector.dot(unit)
-        guard slope.magnitude > 16 * .ulpOfOne else { return nil }
+        guard !Size.isRounding(slope.magnitude) else { return nil }
         return (unit, slope)
     }
 }

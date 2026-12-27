@@ -119,7 +119,11 @@ extension `Plane Tests` {
     @Test func `Points at the origin state no plane, and points that are not finite neither`() {
         let origin = Place(repeating: 0)
         #expect(throws: Plane<Double>.Error.collinear) { try Plane(origin, origin, origin) }
-        #expect(throws: Plane<Double>.Error.nonfinite) { try Plane(origin, origin, Place(repeating: .nan)) }
+        for lost in [Place(repeating: .nan), Place(x: 0, y: .infinity, z: 0)] {
+            #expect(throws: Plane<Double>.Error.nonfinite) { try Plane(lost, origin, origin) }
+            #expect(throws: Plane<Double>.Error.nonfinite) { try Plane(origin, lost, origin) }
+            #expect(throws: Plane<Double>.Error.nonfinite) { try Plane(origin, origin, lost) }
+        }
     }
 
     @Test(arguments: [1e-200, 1e-9, 1, 1e9, 1e200])

@@ -77,6 +77,13 @@ import Testing
         #expect(!split.behind[0].vertices.contains(Place(x: 3, y: 0, z: 0)))
     }
 
+    @Test func `A spike without width gives no part, and the loop behind keeps its foot`() throws {
+        let spike = try `Plane Tests`.flat([(0, -2), (4, -2), (2, -1), (2, 1), (2, -1)])
+        let split = try `Plane Tests`.ground().split(spike, within: 0)
+        #expect(split.front.isEmpty && split.on.isEmpty)
+        #expect(split.behind == [try `Plane Tests`.flat([(2, 0), (2, -1), (0, -2), (4, -2), (2, -1)])])
+    }
+
     @Test func `A step along the plane gives both sides the corners of the step`() throws {
         let step = try `Plane Tests`.flat([(0, -1), (3, -1), (3, 0), (1, 0), (1, 1), (0, 1)])
         let split = try `Plane Tests`.ground().split(step, within: 0)

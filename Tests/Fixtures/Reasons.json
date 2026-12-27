@@ -1,0 +1,247 @@
+[
+  {
+    "place": "Sources/Plane/Plane where Scalar is Magnitude.Scalar.swift meeting call",
+    "digest": "06fd494fcc76fd30-b278a4c7d66523a7",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, as Plane<Scalar: FloatingPoint> asks, whose sums, differences, products and negation round and never trap; the sum of two vectors does nothing else that can stop.",
+    "writer": 9851
+  },
+  {
+    "place": "Sources/Plane/Plane where Scalar is Magnitude.Scalar.swift meeting call",
+    "digest": "8cd2dc4d71224faa-b278a4c7d66523a7",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, as Plane<Scalar: FloatingPoint> asks, whose products round and never trap; scaled(by:) does nothing else that can stop.",
+    "writer": 9851
+  },
+  {
+    "place": "Sources/Plane/Plane where Scalar is Magnitude.Scalar.swift meeting call",
+    "digest": "e7dcb7b65904ca56-b278a4c7d66523a7",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, as Plane<Scalar: FloatingPoint> asks, whose sums, differences, products and negation round and never trap; the sum of two vectors does nothing else that can stop.",
+    "writer": 9851
+  },
+  {
+    "place": "Sources/Plane/Plane where Scalar is Magnitude.Scalar.swift meeting call",
+    "digest": "2b5e48e256bb01d5-b278a4c7d66523a7",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, as Plane<Scalar: FloatingPoint> asks, whose products round and never trap; scaled(by:) does nothing else that can stop.",
+    "writer": 9851
+  },
+  {
+    "place": "Sources/Plane/Plane where Scalar is Magnitude.Scalar.swift junction call",
+    "digest": "45046848688cfc1d-ca4903af7ecce8ff",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, as Plane<Scalar: FloatingPoint> asks, whose sums, differences, products and negation round and never trap; cross(_:) of two vectors does nothing else that can stop.",
+    "writer": 9851
+  },
+  {
+    "place": "Sources/Plane/Plane where Scalar is Magnitude.Scalar.swift junction call",
+    "digest": "c01e2338487d8f82-ca4903af7ecce8ff",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, as Plane<Scalar: FloatingPoint> asks, whose sums, differences, products and negation round and never trap; dot(_:) of two vectors does nothing else that can stop.",
+    "writer": 9851
+  },
+  {
+    "place": "Sources/Plane/Plane where Scalar is Magnitude.Scalar.swift junction call",
+    "digest": "bda79a9055de0886-ca4903af7ecce8ff",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, as Plane<Scalar: FloatingPoint> asks, whose products round and never trap; scaled(by:) does nothing else that can stop.",
+    "writer": 9851
+  },
+  {
+    "place": "Sources/Plane/Plane where Scalar is Magnitude.Scalar.swift junction call",
+    "digest": "9a51a741a5cead95-ca4903af7ecce8ff",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, as Plane<Scalar: FloatingPoint> asks, whose products round and never trap; scaled(by:) does nothing else that can stop.",
+    "writer": 9851
+  },
+  {
+    "place": "Sources/Plane/Plane where Scalar is Magnitude.Scalar.swift junction call",
+    "digest": "c57cc724a3fea883-ca4903af7ecce8ff",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, as Plane<Scalar: FloatingPoint> asks, whose sums, differences, products and negation round and never trap; the sum of two vectors does nothing else that can stop.",
+    "writer": 9851
+  },
+  {
+    "place": "Sources/Plane/Plane where Scalar is Magnitude.Scalar.swift crossing call",
+    "digest": "3c3335219d2fbcf1-b257c315d5546bd6",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, as Plane<Scalar: FloatingPoint> asks, whose sums, differences, products and negation round and never trap; dot(_:) of two vectors does nothing else that can stop.",
+    "writer": 9851
+  },
+  {
+    "place": "Sources/Plane/Plane where Scalar is Magnitude.Scalar.swift position call",
+    "digest": "0f456a0fc9aacff2-e60d74fb5a460e60",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, as Plane<Scalar: FloatingPoint> asks, whose sums, differences, products and negation round and never trap; dot(_:) of two vectors does nothing else that can stop.",
+    "writer": 9851
+  },
+  {
+    "place": "Sources/Plane/Plane.Cut.swift turn call",
+    "digest": "1a46278502b780d3-66ef9e369df3f83f",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, as Plane<Scalar: FloatingPoint> asks, whose sums, differences, products and negation round and never trap; cross(_:) of two vectors does nothing else that can stop.",
+    "writer": 9851
+  },
+  {
+    "place": "Sources/Plane/Plane.Cut.swift rank call",
+    "digest": "b6e1a4c2019be2be-7a5ad89a23de9a8d",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, as Plane<Scalar: FloatingPoint> asks, whose sums, differences, products and negation round and never trap; cross(_:) of two vectors does nothing else that can stop.",
+    "writer": 9851
+  },
+  {
+    "place": "Sources/Plane/Plane.Cut.swift rank call",
+    "digest": "42bad7ce136bbde2-7a5ad89a23de9a8d",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, as Plane<Scalar: FloatingPoint> asks, whose sums, differences, products and negation round and never trap; the difference of two vectors does nothing else that can stop.",
+    "writer": 9851
+  },
+  {
+    "place": "Sources/Plane/Plane.Cut.swift rank call",
+    "digest": "995adbed3386e430-7a5ad89a23de9a8d",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, as Plane<Scalar: FloatingPoint> asks, whose sums, differences, products and negation round and never trap; dot(_:) of two vectors does nothing else that can stop.",
+    "writer": 9851
+  },
+  {
+    "place": "Sources/Plane/Plane.Cut.swift rank call",
+    "digest": "c9076d6aa19564fd-7a5ad89a23de9a8d",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, as Plane<Scalar: FloatingPoint> asks, whose sums, differences, products and negation round and never trap; the difference of two vectors does nothing else that can stop.",
+    "writer": 9851
+  },
+  {
+    "place": "Sources/Plane/Plane.Cut.swift rank index",
+    "digest": "efc47033df277a5c-7a5ad89a23de9a8d",
+    "claim": "safe",
+    "reason": "entry.corner is an offset that corners.enumerated() gave in the loop above, in this same function, and nothing between the two loops adds or removes a corner.",
+    "writer": 9851
+  },
+  {
+    "place": "Sources/Plane/Plane.Cut.swift parts index",
+    "digest": "1ea14efaa322a73a-665894685d7bcbf4",
+    "claim": "safe",
+    "reason": "end.chain is an offset that chains.enumerated() gave where ends is made, in this same function, and nothing after it adds or removes a chain.",
+    "writer": 9851
+  },
+  {
+    "place": "Sources/Plane/Plane.Cut.swift parts index",
+    "digest": "0b9b20833a63bdbc-665894685d7bcbf4",
+    "claim": "safe",
+    "reason": "current is first, an index of chains, or next.chain of a chain: next starts as 0, in Chain, and parts(_:) sets it only to entries of starts, whose chain is an offset that chains.enumerated() gave. Nothing adds or removes a chain, and there is at least one inside the loop over chains.indices.",
+    "writer": 9851
+  },
+  {
+    "place": "Sources/Plane/Plane.Cut.swift inside index",
+    "digest": "f4f8934be3b5af40-004b60a9734e61ee",
+    "claim": "safe",
+    "reason": "inside(_:) is internal and only between(_:_:) calls it, with a range between the ranks of two corners on the plane, the end of one chain and the start of another. rank(from:along:) gives those corners the offsets of order.enumerated() as ranks and appends one point to line for each, so both ranks lie in 0..<line.count.",
+    "writer": 9851
+  },
+  {
+    "place": "Sources/Plane/Plane.Size.swift isRounding arithmetic",
+    "digest": "4b52850d514bbdb9-9b9affd0322ede2a",
+    "claim": "safe",
+    "reason": "The literal of this line is 16, which init(integerLiteral:) of a FloatingPoint scalar makes without overflow, and floating-point products do not trap.",
+    "writer": 9851
+  },
+  {
+    "place": "Sources/Plane/Plane.swift init call",
+    "digest": "5ae9873af6bfdbb0-5463d8dab8a49102",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, as Plane<Scalar: FloatingPoint> asks, whose sums, differences, products and negation round and never trap; dot(_:) of two vectors does nothing else that can stop.",
+    "writer": 9851
+  },
+  {
+    "place": "Sources/Plane/Plane.swift init call",
+    "digest": "8681b4a59413c1c2-6ac13faa36db1c77",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, as Plane<Scalar: FloatingPoint> asks, whose sums, differences, products and negation round and never trap; the difference of two vectors does nothing else that can stop.",
+    "writer": 9851
+  },
+  {
+    "place": "Sources/Plane/Plane.swift init call",
+    "digest": "7927a90ab45e5221-6ac13faa36db1c77",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, as Plane<Scalar: FloatingPoint> asks, whose sums, differences, products and negation round and never trap; the difference of two vectors does nothing else that can stop.",
+    "writer": 9851
+  },
+  {
+    "place": "Sources/Plane/Plane.swift init call",
+    "digest": "556661c491ef2e6e-6ac13faa36db1c77",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, as Plane<Scalar: FloatingPoint> asks, whose sums, differences, products and negation round and never trap; cross(_:) of two vectors does nothing else that can stop.",
+    "writer": 9851
+  },
+  {
+    "place": "Sources/Plane/Plane.swift init call",
+    "digest": "c44b2b2f9dc82311-6ac13faa36db1c77",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, as Plane<Scalar: FloatingPoint> asks, whose sums, differences, products and negation round and never trap; the difference of two vectors does nothing else that can stop.",
+    "writer": 9851
+  },
+  {
+    "place": "Sources/Plane/Plane.swift init call",
+    "digest": "4c1e0761295d0f84-14f1cb4eaba85bc5",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, as Plane<Scalar: FloatingPoint> asks, whose sums, differences, products and negation round and never trap; the difference of two vectors does nothing else that can stop.",
+    "writer": 9851
+  },
+  {
+    "place": "Sources/Plane/Plane.swift init call",
+    "digest": "8cb10ec918e0e94c-14f1cb4eaba85bc5",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, as Plane<Scalar: FloatingPoint> asks, whose sums, differences, products and negation round and never trap; the sum of two vectors does nothing else that can stop.",
+    "writer": 9851
+  },
+  {
+    "place": "Sources/Plane/Plane.swift init call",
+    "digest": "9324f472b0ba3e7c-14f1cb4eaba85bc5",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, as Plane<Scalar: FloatingPoint> asks, whose sums, differences, products and negation round and never trap; the difference of two vectors does nothing else that can stop.",
+    "writer": 9851
+  },
+  {
+    "place": "Sources/Plane/Plane.swift init call",
+    "digest": "b098dcfff2b3aa25-14f1cb4eaba85bc5",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, as Plane<Scalar: FloatingPoint> asks, whose sums, differences, products and negation round and never trap; dot(_:) of two vectors does nothing else that can stop.",
+    "writer": 9851
+  },
+  {
+    "place": "Sources/Plane/Plane.swift init call",
+    "digest": "370d939b58c8a0d8-14f1cb4eaba85bc5",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, as Plane<Scalar: FloatingPoint> asks, whose sums, differences, products and negation round and never trap; the difference of two vectors does nothing else that can stop.",
+    "writer": 9851
+  },
+  {
+    "place": "Sources/Plane/Plane.swift init call",
+    "digest": "84a44694eb0f83d8-14f1cb4eaba85bc5",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, as Plane<Scalar: FloatingPoint> asks, whose sums, differences, products and negation round and never trap; the difference of two vectors does nothing else that can stop.",
+    "writer": 9851
+  },
+  {
+    "place": "Sources/Plane/Plane.swift height call",
+    "digest": "45b38265c22c93cd-e60d74fb5a460e60",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, as Plane<Scalar: FloatingPoint> asks, whose sums, differences, products and negation round and never trap; dot(_:) of two vectors does nothing else that can stop.",
+    "writer": 9851
+  },
+  {
+    "place": "Sources/Plane/Plane.swift nearest call",
+    "digest": "2d11d245d281a236-878269410ea117b6",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, as Plane<Scalar: FloatingPoint> asks, whose sums, differences, products and negation round and never trap; the difference of two vectors does nothing else that can stop.",
+    "writer": 9851
+  },
+  {
+    "place": "Sources/Plane/Plane.swift nearest call",
+    "digest": "505648be8ed2b584-878269410ea117b6",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, as Plane<Scalar: FloatingPoint> asks, whose products round and never trap; scaled(by:) does nothing else that can stop.",
+    "writer": 9851
+  }
+]

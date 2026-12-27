@@ -23,7 +23,8 @@ extension Plane.Size {
 
     @inlinable
     func reduced(_ point: Point<3, Scalar>) -> Vector<3, Scalar> {
-        point.coordinates.map { Scalar(sign: .plus, exponent: -largest.exponent, significand: $0) }
+        let scale = largest / largest.significand
+        return point.coordinates.map { $0 / scale }
     }
 
     @inlinable
