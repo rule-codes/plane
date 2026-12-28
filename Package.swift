@@ -12,6 +12,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/matrix", branch: "main"),
         .package(url: "https://github.com/rule-codes/point", branch: "main"),
         .package(url: "https://github.com/rule-codes/polygon", branch: "main"),
+        .package(url: "https://github.com/rule-codes/random", branch: "main"),
         .package(url: "https://github.com/rule-codes/ray", branch: "main", traits: ["Point"]),
         .package(url: "https://github.com/rule-codes/segment", branch: "main", traits: ["Point"]),
         .package(url: "https://github.com/rule-codes/vector", branch: "main"),
@@ -36,6 +37,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Plane"),
                 .product(name: "Matrix", package: "matrix"),
+                .product(name: "Random", package: "random"),
             ]
         ),
     ],
