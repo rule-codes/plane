@@ -1,37 +1,30 @@
 [
   {
     "place": "Sources/Plane/Plane.Cut.swift rank index",
-    "digest": "efc47033df277a5c-7a5ad89a23de9a8d",
+    "digest": "efc47033df277a5c-5635356bbb662cdb",
     "claim": "safe",
     "reason": "entry.corner is an offset that corners.enumerated() gave in the loop above, in this same function, and nothing between the two loops adds or removes a corner.",
     "writer": 9851
   },
   {
     "place": "Sources/Plane/Plane.Cut.swift parts index",
-    "digest": "1ea14efaa322a73a-665894685d7bcbf4",
+    "digest": "1ea14efaa322a73a-af5e721e8c2480aa",
     "claim": "safe",
     "reason": "end.chain is an offset that chains.enumerated() gave where ends is made, in this same function, and nothing after it adds or removes a chain.",
     "writer": 9851
   },
   {
     "place": "Sources/Plane/Plane.Cut.swift parts index",
-    "digest": "0b9b20833a63bdbc-665894685d7bcbf4",
+    "digest": "0b9b20833a63bdbc-af5e721e8c2480aa",
     "claim": "safe",
     "reason": "current is first, an index of chains, or next.chain of a chain: next starts as 0, in Chain, and parts(_:) sets it only to entries of starts, whose chain is an offset that chains.enumerated() gave. Nothing adds or removes a chain, and there is at least one inside the loop over chains.indices.",
     "writer": 9851
   },
   {
     "place": "Sources/Plane/Plane.Cut.swift inside index",
-    "digest": "f4f8934be3b5af40-004b60a9734e61ee",
+    "digest": "f4f8934be3b5af40-aa175e104253c50e",
     "claim": "safe",
     "reason": "inside(_:) is internal and only between(_:_:) calls it, with a range between the ranks of two corners on the plane, the end of one chain and the start of another. rank(from:along:) gives those corners the offsets of order.enumerated() as ranks and appends one point to line for each, so both ranks lie in 0..<line.count.",
-    "writer": 9851
-  },
-  {
-    "place": "Sources/Plane/Plane.swift init call",
-    "digest": "5ae9873af6bfdbb0-5463d8dab8a49102",
-    "claim": "safe",
-    "reason": "Scalar is a FloatingPoint type in this declaration, as Plane<Scalar: FloatingPoint> asks, whose sums, differences, products and negation round and never trap; dot(_:) of two vectors does nothing else that can stop.",
     "writer": 9851
   }
 ]
